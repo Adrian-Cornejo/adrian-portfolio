@@ -21,12 +21,12 @@ function TimeBoxes({ timeLeft }: { timeLeft: TimeLeft }) {
       {UNITS.map(({ key, label }) => (
         <div
           key={key}
-          className="flex min-w-14 flex-col items-center rounded-xl border border-white/15 bg-white/10 px-2 py-1.5 md:min-w-16"
+          className="flex min-w-14 flex-col items-center border border-border bg-bg px-2 py-1.5 md:min-w-16"
         >
-          <span className="font-mono text-2xl font-semibold tabular-nums text-white md:text-3xl">
+          <span className="font-mono text-2xl font-semibold tabular-nums text-ink md:text-3xl">
             {String(timeLeft[key]).padStart(DIGITS, "0")}
           </span>
-          <span className="text-[10px] uppercase tracking-widest text-white/60 md:text-xs">{label}</span>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-ink-dim md:text-xs">{label}</span>
         </div>
       ))}
     </div>
@@ -60,8 +60,8 @@ export function ChristmasCountdown({ onChristmasArrived }: ChristmasCountdownPro
 
   if (state.phase === "christmas-day") {
     return (
-      <div className="rounded-2xl border border-[#f5c542]/40 bg-black/40 px-6 py-3 text-center backdrop-blur-sm">
-        <p className="font-serif text-2xl text-[#f5c542] md:text-4xl">¡Hoy es Navidad! 🎄</p>
+      <div className="border border-border bg-surface/90 px-6 py-3 text-center backdrop-blur-sm">
+        <p className="font-serif text-2xl font-medium text-accent-2 md:text-4xl">¡Hoy es Navidad! 🎄</p>
       </div>
     );
   }
@@ -72,9 +72,9 @@ export function ChristmasCountdown({ onChristmasArrived }: ChristmasCountdownPro
     <div
       role="timer"
       aria-label={`${title}: ${describe(state.timeLeft)}`}
-      className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-black/35 px-4 py-3 backdrop-blur-sm"
+      className="flex flex-col items-center gap-2 border border-border bg-surface/90 px-4 py-3 backdrop-blur-sm"
     >
-      <p className="font-serif text-sm text-[#f5c542] md:text-base">{title}</p>
+      <p className="font-serif text-sm font-medium text-accent-2 md:text-base">{title}</p>
       <TimeBoxes timeLeft={state.timeLeft} />
     </div>
   );

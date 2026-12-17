@@ -18,9 +18,9 @@ Personal portfolio of Adrián de Jesús García Cornejo (Frontend developer). St
 
 ## Architecture
 - `src/pages/` — routes (`index`, `about`, `projects`, `contact`, `aviso-de-privacidad`, `navidad`)
-- `src/components/` — page sections; `src/components/ui/` — reusable Badge/Button/Card
+- `src/components/` — page sections; `src/components/ui/` — reusable Badge/Button/Card. Button styles live in `ui/buttonStyles.ts` (`buttonClasses(variant, size)`, `INPUT_CLASSES`), shared by `Button.astro` and React islands — use it for every button so the look stays consistent (square corners, theme tokens, no gradients).
 - `src/layouts/Layout.astro` — base HTML layout
-- `src/styles/global.css` — theme tokens (`text-ink`, `text-ink-dim`, `text-accent`, …)
+- `src/styles/global.css` — theme tokens (`text-ink`, `text-ink-dim`, `text-accent`, …). Add `.theme-dark` to a subtree to force the dark palette there (used by the always-night `/navidad` scene).
 - `src/scripts/` — client scripts (e.g. tilt effect)
 - `src/components/christmas/` — procedural 3D Christmas tree (React island). All sizes, colors, counts and light/bloom settings live in `treeConfig.ts`. Bulbs are one `instancedMesh` (keep it that way for mobile performance); the sky is drawn in-scene (`SceneAtmosphere.tsx`) because bloom needs an opaque frame. The countdown (`ChristmasCountdown.tsx`, pure date logic in `countdown.ts`) uses the visitor's local time: counts to Dec 25, shows "¡Hoy es Navidad!" that day (and triggers the tree celebration if it ticks over live), then counts to New Year from Dec 26. It renders only after mount to avoid SSR/hydration mismatches.
 - Shareable dedications on `/navidad`: `?de=<from>&para=<to>&msg=<message>` (logic in `dedication.ts`: sanitizing, 30/200 char limits to keep QR codes scannable, URL building). Nothing is stored server-side; the message lives only in the URL. A link with a dedication shows `GiftIntro` → `DedicationCard`; opening the gift is the user gesture that starts the music. `DedicationCreator` (lazy-loaded, pulls in `qrcode`) builds the link and a downloadable 1080×1350 QR card (`qrCard.ts`).

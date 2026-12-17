@@ -1,20 +1,23 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import ChristmasTree from "../components/christmas/ChristmasTree.tsx";
+import ChristmasTree from "../components/christmas/ChristmasTree";
+import { buttonClasses } from "../components/ui/buttonStyles";
 ---
 
 <Layout
   title="¡Felices fiestas! — Adrián Cornejo"
   description="Un árbol de Navidad 3D interactivo para desearte felices fiestas."
 >
-  <main class="relative">
+  <!-- The scene is always night: use the portfolio's dark palette regardless of the site theme. -->
+  <main class="theme-dark relative">
     <h1 class="sr-only">¡Felices fiestas! Árbol de Navidad 3D interactivo</h1>
     <ChristmasTree client:load fullscreen />
     <a
       href="/"
-      class="absolute left-4 top-4 rounded-full border border-white/30 bg-black/30 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/50"
+      aria-label="Ver portafolio"
+      class={buttonClasses("secondary", "sm", "absolute left-4 top-4 z-30 h-11 min-w-11 !px-0 sm:!px-4")}
     >
-      ← Ver portafolio
+      ←<span class="hidden sm:inline">Ver portafolio</span>
     </a>
   </main>
 </Layout>

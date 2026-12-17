@@ -12,27 +12,27 @@ import { TreePine } from "lucide-astro";
   rel="noopener noreferrer"
   data-xmas-badge
   aria-label="¡Felices fiestas! Abrir árbol de Navidad 3D en una pestaña nueva"
-  class="season-only xmas-shimmer group absolute -bottom-10 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 overflow-hidden whitespace-nowrap rounded-2xl border-2 border-[#f5c542] bg-gradient-to-br from-[#c62a33] via-[#a11d26] to-[#6e0f16] py-2 pl-2 pr-5 text-white shadow-[0_12px_30px_-6px_rgba(161,29,38,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-6px_rgba(245,197,66,0.55)]"
+  class="season-only group absolute -bottom-9 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap border border-accent-2 bg-accent py-2 pl-2 pr-5 font-sans text-bg shadow-2xl transition-opacity duration-200 hover:opacity-90"
 >
   <span
     data-count-box
     hidden
-    class="xmas-pulse flex size-14 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-b from-[#ffe9a8] to-[#e0a82e] text-[#5a0c12] shadow-inner"
+    class="xmas-pulse flex size-12 shrink-0 flex-col items-center justify-center bg-accent-2 text-[#23262b]"
   >
-    <span data-count class="font-serif text-2xl font-bold leading-none"></span>
-    <span data-unit class="mt-0.5 text-[10px] font-bold uppercase tracking-wider">días</span>
+    <span data-count class="font-serif text-2xl font-semibold leading-none"></span>
+    <span data-unit class="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">días</span>
   </span>
   <span
     data-icon-box
-    class="xmas-pulse flex size-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#ffe9a8] to-[#e0a82e]"
+    class="xmas-pulse flex size-12 shrink-0 items-center justify-center bg-accent-2 text-[#23262b]"
   >
-    <TreePine class="h-8 w-8 text-[#1f6440]" />
+    <TreePine class="h-6 w-6" />
   </span>
 
   <span class="flex flex-col text-left">
-    <span data-title class="font-serif text-lg font-semibold leading-tight">¡Felices fiestas!</span>
-    <span data-subtitle class="text-sm font-medium text-[#ffe08a]">Te deseo lo mejor</span>
-    <span class="mt-0.5 text-[11px] text-white/75 transition-colors group-hover:text-white">
+    <span data-title class="font-serif text-base font-medium leading-tight">¡Felices fiestas!</span>
+    <span data-subtitle class="text-sm font-medium opacity-80">Te deseo lo mejor</span>
+    <span class="mt-0.5 text-xs opacity-70 transition-opacity group-hover:opacity-100">
       Dedica un árbol 3D con música ↗
     </span>
   </span>

@@ -6,7 +6,7 @@ interface OverlayProps {
   children: ReactNode;
 }
 
-/** Centered dialog over the 3D scene. Escape and backdrop clicks close it when `onClose` is given. */
+/** Centered dialog over the 3D scene, styled like the portfolio's Card. Escape and backdrop clicks close it when `onClose` is given. */
 export function Overlay({ label, onClose, children }: OverlayProps) {
   useEffect(() => {
     if (!onClose) return;
@@ -19,7 +19,7 @@ export function Overlay({ label, onClose, children }: OverlayProps) {
 
   return (
     <div
-      className="absolute inset-0 z-40 flex items-center justify-center overflow-y-auto bg-[#060c1a]/60 p-4 backdrop-blur-sm"
+      className="absolute inset-0 z-40 flex items-center justify-center overflow-y-auto bg-bg/60 p-4 backdrop-blur-sm"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose?.();
       }}
@@ -28,14 +28,15 @@ export function Overlay({ label, onClose, children }: OverlayProps) {
         role="dialog"
         aria-modal="true"
         aria-label={label}
-        className="relative my-auto w-full max-w-md rounded-3xl border border-[#f5c542]/40 bg-gradient-to-b from-[#13213d] to-[#0b1426] p-6 text-white shadow-2xl md:p-8"
+        className="relative my-auto w-full max-w-md border border-border bg-surface p-6 font-sans text-ink shadow-2xl md:p-8"
       >
+        <div className="mb-5 h-0.5 w-16 bg-accent-2" aria-hidden="true"></div>
         {onClose && (
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full text-xl text-white/70 transition hover:bg-white/10 hover:text-white"
+            className="absolute right-3 top-3 flex size-9 items-center justify-center border border-transparent text-xl text-ink-dim transition-colors hover:border-border hover:text-ink"
           >
             ×
           </button>

@@ -1,3 +1,5 @@
+import { buttonClasses } from "../ui/buttonStyles";
+
 interface ExperienceActionsProps {
   musicPlaying: boolean;
   onToggleMusic: () => void;
@@ -6,8 +8,7 @@ interface ExperienceActionsProps {
   onShowMessage?: () => void;
 }
 
-const iconButtonClass =
-  "flex h-10 items-center justify-center gap-2 rounded-full border border-white/25 bg-black/35 px-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/55";
+const SQUARE_ICON_BUTTON = buttonClasses("icon", "md", "size-11 text-ink");
 
 function MusicIcon({ muted }: { muted: boolean }) {
   return (
@@ -20,12 +21,31 @@ function MusicIcon({ muted }: { muted: boolean }) {
   );
 }
 
+function GiftIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="8" width="18" height="4" />
+      <path d="M12 8v13M19 12v9H5v-9" />
+      <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" />
+      <path d="m22 7-10 6L2 7" />
+    </svg>
+  );
+}
+
 export function ExperienceActions({ musicPlaying, onToggleMusic, onCreate, onShowMessage }: ExperienceActionsProps) {
   return (
     <div className="absolute right-4 top-4 z-30 flex items-center gap-2">
       {onShowMessage && (
-        <button type="button" onClick={onShowMessage} className={iconButtonClass} aria-label="Ver mensaje">
-          <span aria-hidden="true">💌</span>
+        <button type="button" onClick={onShowMessage} className={SQUARE_ICON_BUTTON} aria-label="Ver mensaje">
+          <MailIcon />
         </button>
       )}
       <button
@@ -33,18 +53,14 @@ export function ExperienceActions({ musicPlaying, onToggleMusic, onCreate, onSho
         onClick={onToggleMusic}
         aria-pressed={musicPlaying}
         aria-label={musicPlaying ? "Pausar música" : "Reproducir música"}
-        className={`${iconButtonClass} ${musicPlaying ? "" : "xmas-pulse"}`}
+        className={`${SQUARE_ICON_BUTTON} ${musicPlaying ? "" : "xmas-pulse"}`}
       >
         <MusicIcon muted={!musicPlaying} />
-        <span className="hidden md:inline">{musicPlaying ? "Música" : "Poner música"}</span>
       </button>
-      <button
-        type="button"
-        onClick={onCreate}
-        className="xmas-shimmer relative flex h-10 items-center overflow-hidden rounded-full border-2 border-[#f5c542] bg-gradient-to-br from-[#c62a33] to-[#6e0f16] px-4 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5"
-      >
-        <span className="md:hidden">Dedicar 🎁</span>
-        <span className="hidden md:inline">Dedica este árbol 🎁</span>
+      <button type="button" onClick={onCreate} className={buttonClasses("primary", "sm", "h-11")}>
+        <GiftIcon />
+        <span className="md:hidden">Dedicar</span>
+        <span className="hidden md:inline">Dedica este árbol</span>
       </button>
     </div>
   );

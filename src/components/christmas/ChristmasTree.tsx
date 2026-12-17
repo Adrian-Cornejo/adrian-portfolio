@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "three";
 import { OrbitControls } from "@react-three/drei";
+import { buttonClasses } from "../ui/buttonStyles";
 import { ChristmasCountdown } from "./ChristmasCountdown";
 import { DedicationCard } from "./DedicationCard";
 import { parseDedication, type Dedication } from "./dedication";
@@ -217,7 +218,7 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
 
       {showGreeting && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center px-4 md:bottom-20">
-          <p className="rounded-full bg-black/40 px-6 py-3 text-center font-serif text-xl text-[#f5c542] backdrop-blur-sm md:text-3xl">
+          <p className="border border-border bg-surface/90 px-6 py-3 text-center font-serif text-xl font-medium text-accent-2 backdrop-blur-sm md:text-3xl">
             {greeting}
           </p>
         </div>
@@ -243,7 +244,7 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
         </Suspense>
       )}
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 text-sm text-white/85 md:flex-row md:justify-between">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 font-sans text-sm text-ink md:flex-row md:justify-between">
         <p className="text-center md:text-left">
           Arrastra para girar · Toca las esferas · Toca la estrella ⭐
         </p>
@@ -255,7 +256,7 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
             type="button"
             onClick={() => setLightsOn((on) => !on)}
             aria-pressed={lightsOn}
-            className="rounded-full border border-white/30 bg-white/10 px-4 py-1.5 font-medium text-white transition hover:bg-white/20"
+            className={buttonClasses("secondary", "sm")}
           >
             {lightsOn ? "Apagar luces" : "Encender luces"}
           </button>

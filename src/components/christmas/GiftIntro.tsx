@@ -1,3 +1,4 @@
+import { buttonClasses } from "../ui/buttonStyles";
 import type { Dedication } from "./dedication";
 import { Overlay } from "./Overlay";
 
@@ -11,25 +12,20 @@ export function GiftIntro({ dedication, onOpen }: GiftIntroProps) {
   return (
     <Overlay label={`Regalo de ${dedication.from}`}>
       <div className="flex flex-col items-center gap-5 text-center">
-        <span className="animate-bounce text-7xl" aria-hidden="true">
+        <span className="animate-bounce text-6xl" aria-hidden="true">
           🎁
         </span>
-        <p className="text-sm uppercase tracking-[0.2em] text-white/60">Tienes una sorpresa</p>
-        <h2 className="font-serif text-3xl leading-tight">
-          <span className="text-[#f5c542]">{dedication.from}</span> te envió un árbol de Navidad
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">Tienes una sorpresa</p>
+        <h2 className="font-serif text-3xl font-medium leading-tight">
+          <span className="text-accent-2">{dedication.from}</span> te envió un árbol de Navidad
         </h2>
-        <p className="text-white/75">
-          Para: <strong className="text-white">{dedication.to}</strong>
+        <p className="text-ink-dim">
+          Para: <strong className="font-semibold text-ink">{dedication.to}</strong>
         </p>
-        <button
-          type="button"
-          onClick={onOpen}
-          autoFocus
-          className="xmas-shimmer relative mt-2 overflow-hidden rounded-full border-2 border-[#f5c542] bg-gradient-to-br from-[#c62a33] to-[#6e0f16] px-8 py-3 text-lg font-semibold shadow-lg transition hover:-translate-y-0.5"
-        >
+        <button type="button" onClick={onOpen} autoFocus className={buttonClasses("primary", "md", "mt-2 w-full sm:w-auto")}>
           Abrir mi regalo 🎄
         </button>
-        <p className="text-xs text-white/50">Sube el volumen: tiene música 🎶</p>
+        <p className="text-xs text-ink-dim">Sube el volumen: tiene música 🎶</p>
       </div>
     </Overlay>
   );

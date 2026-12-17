@@ -15,7 +15,9 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-:root.dark {
+/* `.theme-dark` forces the dark palette on a subtree (e.g. the night scene on /navidad). */
+:root.dark,
+.theme-dark {
   --color-bg: #1c1c1a;
   --color-surface: #242320;
   --color-ink: #ece6d8;

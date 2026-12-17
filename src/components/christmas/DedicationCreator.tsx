@@ -7,6 +7,7 @@ import {
   type Dedication,
 } from "./dedication";
 import { Overlay } from "./Overlay";
+import { INPUT_CLASSES, buttonClasses } from "../ui/buttonStyles";
 import { downloadCanvas, qrFileName, renderQrCard } from "./qrCard";
 
 const COPIED_FEEDBACK_MS = 2000;
@@ -24,12 +25,11 @@ interface SharePack {
   preview: string;
 }
 
-const inputClass =
-  "w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-white placeholder:text-white/40 focus:border-[#f5c542] focus:outline-none";
+const inputClass = INPUT_CLASSES;
 
 function CharacterCount({ value, max }: { value: string; max: number }) {
   return (
-    <span className="text-xs text-white/50">
+    <span className="font-mono text-xs text-ink-dim">
       {value.length}/{max}
     </span>
   );
@@ -115,18 +115,18 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
     return (
       <Overlay label="Comparte tu árbol" onClose={onClose}>
         <div className="flex flex-col gap-4">
-          <h2 className="font-serif text-2xl text-[#f5c542]">¡Listo! Compártelo 🎁</h2>
+          <h2 className="font-serif text-2xl font-medium text-ink">¡Listo! Compártelo 🎁</h2>
           <img
             src={pack.preview}
             alt={`Tarjeta con código QR para ${pack.dedication.to}`}
-            className="mx-auto w-48 rounded-xl shadow-lg md:w-56"
+            className="mx-auto w-48 border border-border shadow-lg md:w-56"
           />
           <div className="flex gap-2">
             <input readOnly value={pack.url} onFocus={(event) => event.currentTarget.select()} className={`${inputClass} text-xs`} aria-label="Enlace de tu árbol" />
             <button
               type="button"
               onClick={copyLink}
-              className="shrink-0 rounded-xl bg-white/15 px-4 text-sm font-medium transition hover:bg-white/25"
+              className={buttonClasses("secondary", "sm", "shrink-0")}
             >
               {copied ? "¡Copiado!" : "Copiar"}
             </button>
@@ -135,7 +135,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
             <button
               type="button"
               onClick={downloadQr}
-              className="rounded-full bg-[#f5c542] px-4 py-2.5 text-sm font-semibold text-[#3a0a0f] transition hover:brightness-110"
+              className={buttonClasses("primary", "md")}
             >
               Descargar QR
             </button>
@@ -143,7 +143,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
               <button
                 type="button"
                 onClick={share}
-                className="rounded-full bg-gradient-to-br from-[#c62a33] to-[#6e0f16] px-4 py-2.5 text-sm font-semibold transition hover:brightness-110"
+                className={buttonClasses("outline", "md")}
               >
                 Compartir
               </button>
@@ -152,21 +152,21 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-[#25d366] px-4 py-2.5 text-center text-sm font-semibold text-[#06301a] transition hover:brightness-110"
+                className={buttonClasses("outline", "md", "hover:border-green-600 hover:text-green-600")}
               >
                 WhatsApp
               </a>
             )}
           </div>
           <div className="flex justify-between text-sm">
-            <button type="button" onClick={() => setPack(null)} className="text-white/70 underline-offset-4 hover:underline">
+            <button type="button" onClick={() => setPack(null)} className="text-ink-dim underline-offset-4 transition-colors hover:text-accent hover:underline">
               ← Editar
             </button>
-            <a href={pack.url} target="_blank" rel="noopener noreferrer" className="text-white/70 underline-offset-4 hover:underline">
+            <a href={pack.url} target="_blank" rel="noopener noreferrer" className="text-ink-dim underline-offset-4 transition-colors hover:text-accent hover:underline">
               Ver cómo se ve ↗
             </a>
           </div>
-          {error && <p className="text-sm text-[#ff8a80]" role="alert">{error}</p>}
+          {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
         </div>
       </Overlay>
     );
@@ -176,8 +176,8 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
     <Overlay label="Crea tu dedicatoria" onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
-          <h2 className="font-serif text-2xl text-[#f5c542]">Dedica este árbol 🎄</h2>
-          <p className="mt-1 text-sm text-white/70">
+          <h2 className="font-serif text-2xl font-medium text-ink">Dedica este árbol 🎄</h2>
+          <p className="mt-1 text-sm text-ink-dim">
             Se creará un enlace y un QR. Al abrirlo, la persona verá tu mensaje con música navideña.
           </p>
         </div>
@@ -221,14 +221,14 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
             className={`${inputClass} resize-none`}
           />
         </label>
-        <p className="text-xs text-white/50">
+        <p className="text-xs text-ink-dim">
           Tu mensaje viaja dentro del enlace: no se guarda en ningún servidor.
         </p>
-        {error && <p className="text-sm text-[#ff8a80]" role="alert">{error}</p>}
+        {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
         <button
           type="submit"
           disabled={busy}
-          className="xmas-shimmer relative overflow-hidden rounded-full border-2 border-[#f5c542] bg-gradient-to-br from-[#c62a33] to-[#6e0f16] px-6 py-3 font-semibold shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60"
+          className={buttonClasses("primary", "md")}
         >
           {busy ? "Creando…" : "Crear enlace y QR ✨"}
         </button>
