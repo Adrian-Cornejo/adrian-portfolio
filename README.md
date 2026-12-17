@@ -54,7 +54,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 Árbol de Navidad 3D interactivo (Three.js + React Three Fiber), generado por código: no usa modelos externos.
 
 - Página completa: `/navidad`, pensada para enlazarla desde Instagram.
-- En el home, el botón "¡Felices fiestas!" sobre la foto del Hero la abre en una pestaña nueva.
+- Del 1 de diciembre al 6 de enero, la primera vista (Hero) se viste de temporada automáticamente: nieve, marco de guirnalda con luces en la foto y un botón con los días que faltan para Navidad que abre `/navidad` en una pestaña nueva. Fuera de esas fechas el Hero vuelve a la normalidad sin tocar código. Para verlo fuera de temporada: `/?season=christmas`. Fechas en `src/config/season.ts`.
 - Interacción: arrastrar para girar, tocar las esferas (cambian de color), tocar la estrella (mensaje de felicitación) y botón para encender o apagar las luces.
 - Cuenta regresiva a Navidad (días/horas/min/seg, hora local del visitante). El 25 muestra "¡Hoy es Navidad!" y del 26 al 31 cuenta hacia Año Nuevo.
 - Luces realistas: ~150 focos en dos cables con brillo (bloom), parpadeo irregular y luz que tiñe el follaje.

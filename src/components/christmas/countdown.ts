@@ -43,3 +43,38 @@ export function getCountdownState(now: Date): CountdownState {
   const newYear = new Date(year + 1, JANUARY, 1);
   return { phase: "to-new-year", year: year + 1, timeLeft: timeLeftUntil(newYear, now) };
 }
+
+const MS_PER_DAY = SECONDS_PER_DAY * MS_PER_SECOND;
+/** Past this many days the badge stops counting (e.g. Jan 1–6, when Christmas is a year away). */
+const MAX_BADGE_DAYS = 31;
+
+export interface BadgeGreeting {
+  title: string;
+  subtitle: string;
+  /** Calendar days left, or null when there is nothing to count. */
+  days: number | null;
+}
+
+/** Whole calendar days between two local dates (Dec 16 at 23:00 → Dec 25 is 9). */
+function calendarDaysBetween(from: Date, to: Date): number {
+  const startOfFrom = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  const startOfTo = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((startOfTo.getTime() - startOfFrom.getTime()) / MS_PER_DAY);
+}
+
+export function getBadgeGreeting(now: Date): BadgeGreeting {
+  const state = getCountdownState(now);
+  if (state.phase === "christmas-day") {
+    return { title: "¡Hoy es Navidad!", subtitle: "Abre tu regalo", days: null };
+  }
+  if (state.phase === "to-new-year") {
+    const newYear = new Date(state.year, JANUARY, 1);
+    return { title: "¡Felices fiestas!", subtitle: `para Año Nuevo ${state.year}`, days: calendarDaysBetween(now, newYear) };
+  }
+  const christmas = new Date(now.getFullYear(), DECEMBER, CHRISTMAS_DAY);
+  const days = calendarDaysBetween(now, christmas);
+  if (days > MAX_BADGE_DAYS) {
+    return { title: "¡Feliz Año Nuevo!", subtitle: "Gracias por visitarme", days: null };
+  }
+  return { title: "¡Felices fiestas!", subtitle: "para Navidad", days };
+}

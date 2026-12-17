@@ -1,5 +1,10 @@
 ---
 import "../styles/global.css";
+import {
+  CHRISTMAS_SEASON,
+  CHRISTMAS_SEASON_VALUE,
+  SEASON_PREVIEW_PARAM,
+} from "../config/season";
 
 export interface Props {
   title: string;
@@ -27,6 +32,26 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://adriangarciacornejo.com" />
+
+    <!-- Temporada navideña: se marca antes del primer pintado para evitar parpadeos -->
+    <script
+      is:inline
+      define:vars={{
+        season: CHRISTMAS_SEASON,
+        previewParam: SEASON_PREVIEW_PARAM,
+        seasonValue: CHRISTMAS_SEASON_VALUE,
+      }}
+    >
+      const now = new Date();
+      const month = now.getMonth();
+      const day = now.getDate();
+      const afterStart =
+        month > season.start.month || (month === season.start.month && day >= season.start.day);
+      const beforeEnd =
+        month < season.end.month || (month === season.end.month && day <= season.end.day);
+      const preview = new URLSearchParams(location.search).get(previewParam) === seasonValue;
+      if (afterStart || beforeEnd || preview) document.documentElement.dataset.season = seasonValue;
+    </script>
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
