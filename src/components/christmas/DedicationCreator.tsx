@@ -222,7 +222,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
           />
         </label>
         <p className="text-xs text-ink-dim">
-          Tu mensaje viaja dentro del enlace: no se guarda en ningún servidor.
+          Tu mensaje no se guarda en ningún lado, solo lo verá quien reciba tu enlace.
         </p>
         {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
         <button
