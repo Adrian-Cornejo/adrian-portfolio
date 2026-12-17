@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ChristmasTree from "../components/christmas/ChristmasTree";
+import { ArrowLeft } from "lucide-astro";
 import { buttonClasses } from "../components/ui/buttonStyles";
 ---
 
@@ -17,7 +18,7 @@ import { buttonClasses } from "../components/ui/buttonStyles";
       aria-label="Ver portafolio"
       class={buttonClasses("secondary", "sm", "absolute left-4 top-4 z-30 h-11 min-w-11 !px-0 sm:!px-4")}
     >
-      ←<span class="hidden sm:inline">Ver portafolio</span>
+      <ArrowLeft class="w-5 h-5" /><span class="hidden sm:inline">Ver portafolio</span>
     </a>
   </main>
 </Layout>

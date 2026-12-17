@@ -6,12 +6,13 @@ import {
   sanitizeDedication,
   type Dedication,
 } from "./dedication";
+import { ArrowLeft, Check, Copy, Download, ExternalLink, MessageCircle, QrCode, Share2 } from "lucide-react";
 import { Overlay } from "./Overlay";
 import { INPUT_CLASSES, buttonClasses } from "../ui/buttonStyles";
 import { downloadCanvas, qrFileName, renderQrCard } from "./qrCard";
 
 const COPIED_FEEDBACK_MS = 2000;
-const SHARE_TEXT = "🎄 Te dediqué un árbol de Navidad, ábrelo aquí:";
+const SHARE_TEXT = "Te dediqué un árbol de Navidad, ábrelo aquí:";
 
 interface DedicationCreatorProps {
   initial?: Partial<Dedication>;
@@ -115,7 +116,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
     return (
       <Overlay label="Comparte tu árbol" onClose={onClose}>
         <div className="flex flex-col gap-4">
-          <h2 className="font-serif text-2xl font-medium text-ink">¡Listo! Compártelo 🎁</h2>
+          <h2 className="font-serif text-2xl font-medium text-ink">¡Listo! Compártelo</h2>
           <img
             src={pack.preview}
             alt={`Tarjeta con código QR para ${pack.dedication.to}`}
@@ -128,6 +129,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
               onClick={copyLink}
               className={buttonClasses("secondary", "sm", "shrink-0")}
             >
+              {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
               {copied ? "¡Copiado!" : "Copiar"}
             </button>
           </div>
@@ -137,6 +139,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
               onClick={downloadQr}
               className={buttonClasses("primary", "md")}
             >
+              <Download className="size-5" aria-hidden="true" />
               Descargar QR
             </button>
             {canShare ? (
@@ -145,6 +148,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
                 onClick={share}
                 className={buttonClasses("outline", "md")}
               >
+                <Share2 className="size-5" aria-hidden="true" />
                 Compartir
               </button>
             ) : (
@@ -154,16 +158,19 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
                 rel="noopener noreferrer"
                 className={buttonClasses("outline", "md", "hover:border-green-600 hover:text-green-600")}
               >
+                <MessageCircle className="size-5" aria-hidden="true" />
                 WhatsApp
               </a>
             )}
           </div>
           <div className="flex justify-between text-sm">
-            <button type="button" onClick={() => setPack(null)} className="text-ink-dim underline-offset-4 transition-colors hover:text-accent hover:underline">
-              ← Editar
+            <button type="button" onClick={() => setPack(null)} className="inline-flex items-center gap-1.5 text-ink-dim underline-offset-4 transition-colors hover:text-accent hover:underline">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Editar
             </button>
-            <a href={pack.url} target="_blank" rel="noopener noreferrer" className="text-ink-dim underline-offset-4 transition-colors hover:text-accent hover:underline">
-              Ver cómo se ve ↗
+            <a href={pack.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink-dim underline-offset-4 transition-colors hover:text-accent hover:underline">
+              Ver cómo se ve
+              <ExternalLink className="size-4" aria-hidden="true" />
             </a>
           </div>
           {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
@@ -176,7 +183,7 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
     <Overlay label="Crea tu dedicatoria" onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
-          <h2 className="font-serif text-2xl font-medium text-ink">Dedica este árbol 🎄</h2>
+          <h2 className="font-serif text-2xl font-medium text-ink">Dedica este árbol</h2>
           <p className="mt-1 text-sm text-ink-dim">
             Se creará un enlace y un QR. Al abrirlo, la persona verá tu mensaje con música navideña.
           </p>
@@ -230,7 +237,8 @@ export function DedicationCreator({ initial, onClose }: DedicationCreatorProps) 
           disabled={busy}
           className={buttonClasses("primary", "md")}
         >
-          {busy ? "Creando…" : "Crear enlace y QR ✨"}
+          <QrCode className="size-5" aria-hidden="true" />
+          {busy ? "Creando…" : "Crear enlace y QR"}
         </button>
       </form>
     </Overlay>

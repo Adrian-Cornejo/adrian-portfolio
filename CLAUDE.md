@@ -7,7 +7,7 @@ Personal portfolio of Adrián de Jesús García Cornejo (Frontend developer). St
 - Astro 5 + React 19 islands
 - Tailwind CSS 4 (via `@tailwindcss/vite`)
 - GSAP and Framer Motion for animations
-- `lucide-astro` icons
+- `lucide-astro` icons (Astro) and `lucide-react` (React islands) — use icons, not emojis, in the UI
 - Three.js + `@react-three/fiber` + `@react-three/drei` + `@react-three/postprocessing` (bloom) for the 3D Christmas tree
 
 ## Commands

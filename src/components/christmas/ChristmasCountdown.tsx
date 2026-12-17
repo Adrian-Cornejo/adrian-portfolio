@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { TreePine } from "lucide-react";
 import { getCountdownState, type CountdownState, type TimeLeft } from "./countdown";
 
 const TICK_MS = 1000;
@@ -61,7 +62,10 @@ export function ChristmasCountdown({ onChristmasArrived }: ChristmasCountdownPro
   if (state.phase === "christmas-day") {
     return (
       <div className="border border-border bg-surface/90 px-6 py-3 text-center backdrop-blur-sm">
-        <p className="font-serif text-2xl font-medium text-accent-2 md:text-4xl">¡Hoy es Navidad! 🎄</p>
+        <p className="flex items-center gap-3 font-serif text-2xl font-medium text-accent-2 md:text-4xl">
+          <TreePine className="size-7 md:size-9" aria-hidden="true" />
+          ¡Hoy es Navidad!
+        </p>
       </div>
     );
   }

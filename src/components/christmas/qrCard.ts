@@ -18,6 +18,31 @@ const SERIF = '"Fraunces", Georgia, serif';
 const SANS = '"Public Sans", system-ui, sans-serif';
 const FILE_NAME_MAX = 40;
 
+/** Lucide "tree-pine" icon (24×24 viewBox), drawn as vectors so the card has no emoji. */
+const TREE_ICON = {
+  viewBox: 24,
+  size: 110,
+  top: 90,
+  strokeWidth: 1.6,
+  paths: [
+    "m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z",
+    "M12 22v-3",
+  ],
+};
+
+function drawTreeIcon(context: CanvasRenderingContext2D): void {
+  const scale = TREE_ICON.size / TREE_ICON.viewBox;
+  context.save();
+  context.translate((CARD.width - TREE_ICON.size) / 2, TREE_ICON.top);
+  context.scale(scale, scale);
+  context.strokeStyle = COLORS.gold;
+  context.lineWidth = TREE_ICON.strokeWidth;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  TREE_ICON.paths.forEach((path) => context.stroke(new Path2D(path)));
+  context.restore();
+}
+
 function fitFont(context: CanvasRenderingContext2D, text: string, weight: string, size: number, family: string, maxWidth: number): void {
   let current = size;
   context.font = `${weight} ${current}px ${family}`;
@@ -79,8 +104,7 @@ export async function renderQrCard(url: string, dedication: Dedication): Promise
   const maxTextWidth = CARD.width - CARD.padding * 2;
   drawBackground(context);
 
-  context.font = `96px ${SANS}`;
-  drawCentered(context, "🎄", 170, COLORS.text);
+  drawTreeIcon(context);
 
   fitFont(context, `Para ${dedication.to}`, "600", 64, SERIF, maxTextWidth);
   drawCentered(context, `Para ${dedication.to}`, 280, COLORS.gold);
@@ -91,7 +115,7 @@ export async function renderQrCard(url: string, dedication: Dedication): Promise
   await drawQr(context, url);
 
   context.font = `600 44px ${SERIF}`;
-  drawCentered(context, "Escanéame y abre tu sorpresa ✨", QR.top + QR.boxSize + 110, COLORS.text);
+  drawCentered(context, "Escanéame y abre tu sorpresa", QR.top + QR.boxSize + 110, COLORS.text);
   context.font = `400 30px ${SANS}`;
   drawCentered(context, new URL(url).host + new URL(url).pathname, QR.top + QR.boxSize + 170, COLORS.muted);
 

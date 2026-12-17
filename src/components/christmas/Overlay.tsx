@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { X } from "lucide-react";
 
 interface OverlayProps {
   label: string;
@@ -36,9 +37,9 @@ export function Overlay({ label, onClose, children }: OverlayProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="absolute right-3 top-3 flex size-9 items-center justify-center border border-transparent text-xl text-ink-dim transition-colors hover:border-border hover:text-ink"
+            className="absolute right-3 top-3 flex size-9 items-center justify-center border border-transparent text-ink-dim transition-colors hover:border-border hover:text-ink"
           >
-            ×
+            <X className="size-5" aria-hidden="true" />
           </button>
         )}
         {children}

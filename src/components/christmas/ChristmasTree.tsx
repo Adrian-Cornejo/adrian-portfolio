@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "three";
 import { OrbitControls } from "@react-three/drei";
+import { Sparkles } from "lucide-react";
 import { buttonClasses } from "../ui/buttonStyles";
 import { ChristmasCountdown } from "./ChristmasCountdown";
 import { DedicationCard } from "./DedicationCard";
@@ -154,8 +155,8 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
 
   const closePanel = useCallback(() => setPanel("none"), []);
   const greeting = dedication
-    ? `¡Feliz Navidad, ${dedication.to}! ✨`
-    : `¡Feliz Navidad y próspero ${upcomingYear()}! ✨`;
+    ? `¡Feliz Navidad, ${dedication.to}!`
+    : `¡Feliz Navidad y próspero ${upcomingYear()}!`;
 
   return (
     <div
@@ -218,7 +219,8 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
 
       {showGreeting && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center px-4 md:bottom-20">
-          <p className="border border-border bg-surface/90 px-6 py-3 text-center font-serif text-xl font-medium text-accent-2 backdrop-blur-sm md:text-3xl">
+          <p className="flex items-center gap-3 border border-border bg-surface/90 px-6 py-3 text-center font-serif text-xl font-medium text-accent-2 backdrop-blur-sm md:text-3xl">
+            <Sparkles className="size-6 shrink-0 md:size-8" aria-hidden="true" />
             {greeting}
           </p>
         </div>
@@ -246,7 +248,7 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 font-sans text-sm text-ink md:flex-row md:justify-between">
         <p className="text-center md:text-left">
-          Arrastra para girar · Toca las esferas · Toca la estrella ⭐
+          Arrastra para girar · Toca las esferas · Toca la estrella
         </p>
         <div className="flex items-center gap-3">
           <span className="font-mono" aria-live="polite">

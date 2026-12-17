@@ -3,7 +3,7 @@
  * Seasonal call-to-action over the Hero photo: opens /navidad in a new tab.
  * The day count depends on the visitor's clock, so it is filled in on the client.
  */
-import { TreePine } from "lucide-astro";
+import { ArrowUpRight, TreePine } from "lucide-astro";
 ---
 
 <a
@@ -32,8 +32,9 @@ import { TreePine } from "lucide-astro";
   <span class="flex flex-col text-left">
     <span data-title class="font-serif text-base font-medium leading-tight">¡Felices fiestas!</span>
     <span data-subtitle class="text-sm font-medium opacity-80">Te deseo lo mejor</span>
-    <span class="mt-0.5 text-xs opacity-70 transition-opacity group-hover:opacity-100">
-      Dedica un árbol 3D con música ↗
+    <span class="mt-0.5 inline-flex items-center gap-1 text-xs opacity-70 transition-opacity group-hover:opacity-100">
+      Dedica un árbol 3D con música
+      <ArrowUpRight class="h-3.5 w-3.5" />
     </span>
   </span>
 </a>
