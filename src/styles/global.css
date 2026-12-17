@@ -15,7 +15,9 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-:root.dark {
+/* `.theme-dark` forces the dark palette on a subtree (e.g. the night scene on /navidad). */
+:root.dark,
+.theme-dark {
   --color-bg: #1c1c1a;
   --color-surface: #242320;
   --color-ink: #ece6d8;
@@ -63,4 +65,93 @@
 html,
 body {
   overflow-x: hidden;
+}
+
+/* ---------- Temporada navideña (ver src/config/season.ts) ---------- */
+html:not([data-season="christmas"]) .season-only {
+  display: none !important;
+}
+
+html[data-season="christmas"] .season-hide {
+  display: none !important;
+}
+
+@layer components {
+  .xmas-bulb {
+    filter: drop-shadow(0 0 3px var(--bulb-color));
+    animation: xmas-twinkle var(--twinkle-duration, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  }
+
+  .xmas-flake {
+    position: absolute;
+    top: 0;
+    border-radius: 9999px;
+    will-change: transform;
+    animation: xmas-snowfall var(--fall-duration, 12s) linear var(--fall-delay, 0s) infinite;
+  }
+
+  .xmas-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: xmas-shimmer 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .xmas-pulse {
+    animation: xmas-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes xmas-snowfall {
+  from {
+    transform: translate3d(0, -5vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), 105vh, 0);
+  }
+}
+
+@keyframes xmas-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(380%) skewX(-20deg);
+  }
+}
+
+@keyframes xmas-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 197, 66, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb,
+  .xmas-shimmer::after,
+  .xmas-pulse {
+    animation: none;
+  }
+
+  .xmas-flake {
+    display: none;
+  }
 }

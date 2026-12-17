@@ -48,3 +48,16 @@ All commands are run from the root of the project, from a terminal:
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
 
 # adrian-portfolio
+
+## Sección de Navidad 🎄
+
+Árbol de Navidad 3D interactivo (Three.js + React Three Fiber), generado por código: no usa modelos externos.
+
+- Página completa: `/navidad`, pensada para enlazarla desde Instagram.
+- Del 1 de diciembre al 6 de enero, la primera vista (Hero) se viste de temporada automáticamente: nieve, marco de guirnalda con luces en la foto y un botón con los días que faltan para Navidad que abre `/navidad` en una pestaña nueva. Fuera de esas fechas el Hero vuelve a la normalidad sin tocar código. Para verlo fuera de temporada: `/?season=christmas`. Fechas en `src/config/season.ts`.
+- Interacción: arrastrar para girar, tocar las esferas (cambian de color), tocar la estrella (mensaje de felicitación) y botón para encender o apagar las luces.
+- Dedicatorias para compartir: botón "Dedica este árbol" → De parte de / Para / Mensaje → genera un enlace (`/navidad?de=…&para=…&msg=…`) y una tarjeta con código QR descargable (PNG 1080×1350, ideal para historias de Instagram). Quien abre el enlace ve un regalo 🎁 que al abrirse muestra el mensaje y pone música. El mensaje viaja solo en el enlace; no se guarda en ningún servidor.
+- Música navideña tipo caja musical generada en el navegador (villancicos de dominio público: Jingle Bells y We Wish You a Merry Christmas), con botón para pausar.
+- Cuenta regresiva a Navidad (días/horas/min/seg, hora local del visitante). El 25 muestra "¡Hoy es Navidad!" y del 26 al 31 cuenta hacia Año Nuevo.
+- Luces realistas: ~150 focos en dos cables con brillo (bloom), parpadeo irregular y luz que tiñe el follaje.
+- Para ajustar tamaños, colores, cantidad de luces o intensidad del brillo, edita `src/components/christmas/treeConfig.ts`.

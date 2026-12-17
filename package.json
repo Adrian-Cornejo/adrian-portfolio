@@ -10,6 +10,9 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.3.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
     "@tailwindcss/vite": "^4.1.10",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
@@ -17,8 +20,14 @@
     "framer-motion": "^12.18.1",
     "gsap": "^3.15.0",
     "lucide-astro": "^0.516.0",
+    "lucide-react": "^1.93.0",
+    "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tailwindcss": "^4.1.10"
+    "tailwindcss": "^4.1.10",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6"
   }
 }

@@ -1,0 +1,124 @@
+---
+/**
+ * Pine garland frame for the Hero photo, generated at build time (no client JS).
+ * Overlays the photo's edge; place it inside the photo's relative wrapper.
+ */
+import { seededRandom } from "./treeConfig";
+
+/** Reference photo size in SVG units; the 4:5 photo scales the SVG with it. */
+const PHOTO = { width: 336, height: 420 };
+const MARGIN = 30;
+const VIEW = { width: PHOTO.width + MARGIN * 2, height: PHOTO.height + MARGIN * 2 };
+
+const NEEDLE_SPACING = 4;
+const NEEDLES_PER_POINT = 3;
+const NEEDLE_LENGTH = { min: 7, max: 15 };
+const NEEDLE_JITTER = 5;
+const NEEDLE_GREENS = ["#164d2f", "#1f6440", "#2a7d50", "#379760"];
+
+const BULB_SPACING = 30;
+const BULB_OFFSET = 6;
+const BULB_COLORS = ["#ffcf8a", "#ff3b30", "#ffb300", "#2e9bff", "#30d158"];
+const TWINKLE = { minDuration: 1.6, maxDuration: 3.4 };
+
+const BERRY_COLOR = "#c0392b";
+const RIBBON = { main: "#c0392b", shade: "#8e1f16" };
+const FRAME_SEED = 1225;
+
+type Point = { x: number; y: number };
+
+const perimeter = 2 * (PHOTO.width + PHOTO.height);
+
+/** Point on the photo's border, walking clockwise from the top-left corner, plus its outward normal. */
+function borderPoint(distance: number): { point: Point; normal: Point } {
+  const d = ((distance % perimeter) + perimeter) % perimeter;
+  const left = MARGIN;
+  const top = MARGIN;
+  const right = MARGIN + PHOTO.width;
+  const bottom = MARGIN + PHOTO.height;
+  if (d < PHOTO.width) return { point: { x: left + d, y: top }, normal: { x: 0, y: -1 } };
+  if (d < PHOTO.width + PHOTO.height) return { point: { x: right, y: top + d - PHOTO.width }, normal: { x: 1, y: 0 } };
+  if (d < 2 * PHOTO.width + PHOTO.height)
+    return { point: { x: right - (d - PHOTO.width - PHOTO.height), y: bottom }, normal: { x: 0, y: 1 } };
+  return { point: { x: left, y: bottom - (d - 2 * PHOTO.width - PHOTO.height) }, normal: { x: -1, y: 0 } };
+}
+
+const random = seededRandom(FRAME_SEED);
+const between = (min: number, max: number) => min + random() * (max - min);
+
+const needles = Array.from({ length: Math.ceil(perimeter / NEEDLE_SPACING) }, (_, i) => {
+  const { point, normal } = borderPoint(i * NEEDLE_SPACING);
+  return Array.from({ length: NEEDLES_PER_POINT }, () => {
+    const jitter = between(-NEEDLE_JITTER, NEEDLE_JITTER);
+    const x1 = point.x + normal.x * jitter;
+    const y1 = point.y + normal.y * jitter;
+    const angle = random() * Math.PI * 2;
+    const length = between(NEEDLE_LENGTH.min, NEEDLE_LENGTH.max);
+    const shade = Math.floor(random() * NEEDLE_GREENS.length);
+    return { x1, y1, x2: x1 + Math.cos(angle) * length, y2: y1 + Math.sin(angle) * length, shade };
+  });
+})
+  .flat()
+  .sort((a, b) => a.shade - b.shade);
+
+const bulbs = Array.from({ length: Math.floor(perimeter / BULB_SPACING) }, (_, i) => {
+  const { point, normal } = borderPoint(i * BULB_SPACING + BULB_SPACING / 2);
+  const side = i % 2 === 0 ? 1 : -1;
+  return {
+    x: point.x + normal.x * BULB_OFFSET * side,
+    y: point.y + normal.y * BULB_OFFSET * side,
+    color: BULB_COLORS[i % BULB_COLORS.length],
+    duration: between(TWINKLE.minDuration, TWINKLE.maxDuration).toFixed(2),
+    delay: (-random() * TWINKLE.maxDuration).toFixed(2),
+  };
+});
+
+const corners: Point[] = [
+  { x: MARGIN, y: MARGIN + PHOTO.height },
+  { x: MARGIN + PHOTO.width, y: MARGIN + PHOTO.height },
+];
+---
+
+<svg
+  class="season-only pointer-events-none absolute z-10"
+  style={`left: ${(-MARGIN / PHOTO.width) * 100}%; top: ${(-MARGIN / PHOTO.height) * 100}%; width: ${(VIEW.width / PHOTO.width) * 100}%; height: ${(VIEW.height / PHOTO.height) * 100}%;`}
+  viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
+  aria-hidden="true"
+>
+  <g stroke-linecap="round" stroke-width="2.2">
+    {needles.map((n) => <line x1={n.x1} y1={n.y1} x2={n.x2} y2={n.y2} stroke={NEEDLE_GREENS[n.shade]} />)}
+  </g>
+
+  {
+    bulbs.map((bulb) => (
+      <g
+        class="xmas-bulb"
+        style={`--bulb-color: ${bulb.color}; --twinkle-duration: ${bulb.duration}s; --twinkle-delay: ${bulb.delay}s;`}
+      >
+        <rect x={bulb.x - 1.6} y={bulb.y - 6.5} width="3.2" height="2.8" rx="0.6" fill="#173b25" />
+        <ellipse cx={bulb.x} cy={bulb.y} rx="3" ry="4.4" fill={bulb.color} />
+      </g>
+    ))
+  }
+
+  {
+    corners.map((corner, index) => (
+      <g transform={`translate(${corner.x} ${corner.y}) rotate(${index === 0 ? -20 : 200})`}>
+        <path d="M0 0 C7 -9 20 -9 27 0 C20 9 7 9 0 0Z" fill="#1f6440" stroke="#0f3a22" stroke-width="1" />
+        <path d="M0 0 C4 -11 4 -24 -2 -30 C-10 -22 -9 -10 0 0Z" fill="#2a7d50" stroke="#0f3a22" stroke-width="1" />
+        <circle cx="-3" cy="5" r="4.2" fill={BERRY_COLOR} />
+        <circle cx="4" cy="7" r="4.2" fill={BERRY_COLOR} />
+        <circle cx="0" cy="-1" r="4.2" fill={BERRY_COLOR} />
+        <circle cx="-1.5" cy="-2.5" r="1.2" fill="#ffffff" opacity="0.6" />
+      </g>
+    ))
+  }
+
+  <g transform={`translate(${VIEW.width / 2} ${MARGIN})`}>
+    <path d="M-4 4 L-16 34 L-9 30 L-5 37 L1 6Z" fill={RIBBON.shade} />
+    <path d="M4 4 L16 34 L9 30 L5 37 L-1 6Z" fill={RIBBON.main} />
+    <path d="M0 0 C-10 -16 -32 -18 -32 -4 C-32 8 -12 6 0 0Z" fill={RIBBON.main} stroke={RIBBON.shade} stroke-width="1.5" />
+    <path d="M0 0 C10 -16 32 -18 32 -4 C32 8 12 6 0 0Z" fill={RIBBON.main} stroke={RIBBON.shade} stroke-width="1.5" />
+    <ellipse cx="0" cy="0" rx="6" ry="5" fill={RIBBON.shade} />
+  </g>
+</svg>

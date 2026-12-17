@@ -1,0 +1,71 @@
+---
+/**
+ * Seasonal call-to-action over the Hero photo: opens /navidad in a new tab.
+ * The day count depends on the visitor's clock, so it is filled in on the client.
+ */
+import { ArrowUpRight, TreePine } from "lucide-astro";
+---
+
+<a
+  href="/navidad"
+  target="_blank"
+  rel="noopener noreferrer"
+  data-xmas-badge
+  aria-label="¡Felices fiestas! Abrir árbol de Navidad 3D en una pestaña nueva"
+  class="season-only group absolute -bottom-9 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap border border-accent-2 bg-accent py-2 pl-2 pr-5 font-sans text-bg shadow-2xl transition-opacity duration-200 hover:opacity-90"
+>
+  <span
+    data-count-box
+    hidden
+    class="xmas-pulse flex size-12 shrink-0 flex-col items-center justify-center bg-accent-2 text-[#23262b]"
+  >
+    <span data-count class="font-serif text-2xl font-semibold leading-none"></span>
+    <span data-unit class="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">días</span>
+  </span>
+  <span
+    data-icon-box
+    class="xmas-pulse flex size-12 shrink-0 items-center justify-center bg-accent-2 text-[#23262b]"
+  >
+    <TreePine class="h-6 w-6" />
+  </span>
+
+  <span class="flex flex-col text-left">
+    <span data-title class="font-serif text-base font-medium leading-tight">¡Felices fiestas!</span>
+    <span data-subtitle class="text-sm font-medium opacity-80">Te deseo lo mejor</span>
+    <span class="mt-0.5 inline-flex items-center gap-1 text-xs opacity-70 transition-opacity group-hover:opacity-100">
+      Dedica un árbol 3D con música
+      <ArrowUpRight class="h-3.5 w-3.5" />
+    </span>
+  </span>
+</a>
+
+<script>
+  import { getBadgeGreeting } from "./countdown";
+
+  const ONE_DAY = 1;
+
+  function renderChristmasBadges() {
+    const greeting = getBadgeGreeting(new Date());
+    document.querySelectorAll<HTMLElement>("[data-xmas-badge]").forEach((badge) => {
+      const countBox = badge.querySelector<HTMLElement>("[data-count-box]");
+      const iconBox = badge.querySelector<HTMLElement>("[data-icon-box]");
+      const count = badge.querySelector<HTMLElement>("[data-count]");
+      const unit = badge.querySelector<HTMLElement>("[data-unit]");
+      const title = badge.querySelector<HTMLElement>("[data-title]");
+      const subtitle = badge.querySelector<HTMLElement>("[data-subtitle]");
+      if (!countBox || !iconBox || !count || !unit || !title || !subtitle) return;
+
+      title.textContent = greeting.title;
+      subtitle.textContent = greeting.subtitle;
+      const hasDays = greeting.days !== null;
+      countBox.hidden = !hasDays;
+      iconBox.hidden = hasDays;
+      if (hasDays) {
+        count.textContent = String(greeting.days);
+        unit.textContent = greeting.days === ONE_DAY ? "día" : "días";
+      }
+    });
+  }
+
+  renderChristmasBadges();
+</script>
