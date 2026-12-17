@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "three";
 import { OrbitControls } from "@react-three/drei";
@@ -6,10 +6,12 @@ import { Sparkles } from "lucide-react";
 import { buttonClasses } from "../ui/buttonStyles";
 import { ChristmasCountdown } from "./ChristmasCountdown";
 import { DedicationCard } from "./DedicationCard";
+import { DedicationCreator } from "./DedicationCreator";
 import { parseDedication, type Dedication } from "./dedication";
 import { ExperienceActions } from "./ExperienceActions";
 import { Gift } from "./Gift";
 import { GiftIntro } from "./GiftIntro";
+import { PanelErrorBoundary } from "./PanelErrorBoundary";
 import { useMusicBox } from "./useMusicBox";
 import { GlowEffects, OrnamentReflections, SkyDome } from "./SceneAtmosphere";
 import { Ornament } from "./Ornament";
@@ -33,11 +35,6 @@ import {
   computeOrnamentPositions,
   upcomingYear,
 } from "./treeConfig";
-
-/** Lazy so the QR library only downloads when someone creates a dedication. */
-const DedicationCreator = lazy(() =>
-  import("./DedicationCreator").then((module) => ({ default: module.DedicationCreator })),
-);
 
 type Panel = "none" | "gift" | "message" | "create";
 
@@ -233,18 +230,15 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
         onShowMessage={dedication ? () => setPanel("message") : undefined}
       />
 
-      {dedication && panel === "gift" && <GiftIntro dedication={dedication} onOpen={openGift} />}
-      {dedication && panel === "message" && (
-        <DedicationCard dedication={dedication} onClose={closePanel} onCreateOwn={() => setPanel("create")} />
-      )}
-      {panel === "create" && (
-        <Suspense fallback={null}>
-          <DedicationCreator
-            initial={dedication ? { to: dedication.from } : undefined}
-            onClose={closePanel}
-          />
-        </Suspense>
-      )}
+      <PanelErrorBoundary key={panel} onClose={closePanel}>
+        {dedication && panel === "gift" && <GiftIntro dedication={dedication} onOpen={openGift} />}
+        {dedication && panel === "message" && (
+          <DedicationCard dedication={dedication} onClose={closePanel} onCreateOwn={() => setPanel("create")} />
+        )}
+        {panel === "create" && (
+          <DedicationCreator initial={dedication ? { to: dedication.from } : undefined} onClose={closePanel} />
+        )}
+      </PanelErrorBoundary>
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 font-sans text-sm text-ink md:flex-row md:justify-between">
         <p className="text-center md:text-left">
