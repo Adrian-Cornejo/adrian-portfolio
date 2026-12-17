@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { Gift } from "./Gift";
+import { GlowEffects, OrnamentReflections, SkyDome } from "./SceneAtmosphere";
 import { Ornament } from "./Ornament";
 import { Snow } from "./Snow";
 import { Star } from "./Star";
@@ -25,6 +26,8 @@ import {
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const MIN_POLAR_ANGLE = Math.PI / 4;
 const MAX_POLAR_ANGLE = Math.PI / 1.9;
+/** Capped below 2 because bloom is full-screen work on high-density phone screens. */
+const MAX_DEVICE_PIXEL_RATIO: [number, number] = [1, 1.5];
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -105,13 +108,21 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
     >
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={MAX_DEVICE_PIXEL_RATIO}
         camera={{ position: CAMERA_POSITION, fov: 45 }}
         aria-label="Árbol de Navidad 3D interactivo"
       >
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[4, 7, 5]} intensity={1.1} castShadow shadow-mapSize={[1024, 1024]} />
-        <hemisphereLight args={["#bcd4ff", "#1f3156", 0.35]} />
+        <SkyDome />
+        <OrnamentReflections />
+        <ambientLight intensity={0.25} />
+        <directionalLight
+          position={[4, 7, 5]}
+          color="#cfdcff"
+          intensity={0.8}
+          castShadow
+          shadow-mapSize={[1024, 1024]}
+        />
+        <hemisphereLight args={["#bcd4ff", "#1f3156", 0.3]} />
 
         <TreeBody />
         {ornamentPositions.map((position, index) => (
@@ -140,6 +151,7 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
           autoRotateSpeed={rotateSpeed}
           enableDamping
         />
+        <GlowEffects />
       </Canvas>
 
       {showGreeting && (

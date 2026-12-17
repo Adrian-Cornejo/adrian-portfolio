@@ -10,7 +10,7 @@ const STAR_OUTER_RADIUS = 0.42;
 const STAR_INNER_RADIUS = 0.18;
 const STAR_DEPTH = 0.1;
 const STAR_SPIN_SPEED = 0.9;
-const STAR_GLOW = { idle: 0.6, active: 2.2 };
+const STAR_GLOW = { idle: 1.6, active: 3.5 };
 const STAR_LIGHT = { idle: 1.5, active: 6, distance: 6 };
 
 function createStarGeometry(): ExtrudeGeometry {

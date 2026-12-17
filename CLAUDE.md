@@ -8,7 +8,7 @@ Personal portfolio of Adrián de Jesús García Cornejo (Frontend developer). St
 - Tailwind CSS 4 (via `@tailwindcss/vite`)
 - GSAP and Framer Motion for animations
 - `lucide-astro` icons
-- Three.js + `@react-three/fiber` + `@react-three/drei` for the 3D Christmas tree
+- Three.js + `@react-three/fiber` + `@react-three/drei` + `@react-three/postprocessing` (bloom) for the 3D Christmas tree
 
 ## Commands
 - `npm install` — install dependencies
@@ -22,7 +22,7 @@ Personal portfolio of Adrián de Jesús García Cornejo (Frontend developer). St
 - `src/layouts/Layout.astro` — base HTML layout
 - `src/styles/global.css` — theme tokens (`text-ink`, `text-ink-dim`, `text-accent`, …)
 - `src/scripts/` — client scripts (e.g. tilt effect)
-- `src/components/christmas/` — procedural 3D Christmas tree (React island). All sizes, colors and counts live in `treeConfig.ts`. Rendered only on `/navidad` (full-screen page meant for the Instagram bio link); the Hero photo has a "¡Felices fiestas!" button that opens it in a new tab.
+- `src/components/christmas/` — procedural 3D Christmas tree (React island). All sizes, colors, counts and light/bloom settings live in `treeConfig.ts`. Bulbs are one `instancedMesh` (keep it that way for mobile performance); the sky is drawn in-scene (`SceneAtmosphere.tsx`) because bloom needs an opaque frame. Rendered only on `/navidad` (full-screen page meant for the Instagram bio link); the Hero photo has a "¡Felices fiestas!" button that opens it in a new tab.
 
 ## Conventions
 - UI copy is in Spanish.

@@ -28,13 +28,40 @@ export const ORNAMENT_RADIUS = 0.13;
 export const ORNAMENT_RING_HEIGHT = 0.12;
 export const ORNAMENT_COLORS = ["#c0392b", "#c79144", "#3b4a6b", "#ecf0f1", "#8e44ad"];
 
-export const LIGHT_COUNT = 46;
-export const LIGHT_RADIUS = 0.045;
-export const LIGHT_SPIRAL_TURNS = 5;
-export const LIGHT_COLORS = ["#ffd166", "#ff6b6b", "#4dd4ff", "#9bff8a"];
-export const LIGHT_TWINKLE_SPEED = 3;
-export const LIGHT_MIN_HEIGHT = 0.4;
-export const LIGHT_MAX_HEIGHT = 3.8;
+/** Light strings wound around the tree; each strand is offset evenly around the trunk. */
+export const LIGHT_STRANDS = 2;
+export const LIGHTS_PER_STRAND = 75;
+export const LIGHT_SPIRAL_TURNS = 7;
+export const LIGHT_MIN_HEIGHT = 0.35;
+export const LIGHT_MAX_HEIGHT = 3.85;
+/** Distance the string hangs outside the foliage. */
+export const LIGHT_SURFACE_OFFSET = 0.035;
+export const LIGHT_SEED = 2026;
+
+export const BULB_RADIUS = 0.03;
+/** Vertical stretch so bulbs read as drops instead of balls. */
+export const BULB_ELONGATION = 1.6;
+export const BULB_SOCKET_COLOR = "#173b25";
+
+/** Classic string-light mix: mostly warm white with colored accents. Weights are relative. */
+export const LIGHT_PALETTE: { color: string; weight: number }[] = [
+  { color: "#ffcf8a", weight: 5 },
+  { color: "#ff3b30", weight: 1.5 },
+  { color: "#ffb300", weight: 1.5 },
+  { color: "#2e9bff", weight: 1.2 },
+  { color: "#30d158", weight: 1.2 },
+];
+/** Brightness multipliers (over 1 they drive the bloom halo). */
+export const LIGHT_GLOW = { base: 1.9, amplitude: 0.8, off: 0.08 };
+export const LIGHT_TWINKLE_SPEED = { min: 1.2, max: 3.4 };
+
+export const CABLE_RADIUS = 0.006;
+export const CABLE_SAMPLES_PER_TURN = 48;
+
+/** A few real lights near the surface so the bulbs tint the foliage. */
+export const FILL_LIGHTS = { count: 6, color: "#ffb867", intensity: 2.2, distance: 2.4, offset: 0.35 };
+
+export const BLOOM = { intensity: 1.4, threshold: 0.85, smoothing: 0.25, radius: 0.75 };
 
 export const SNOW_COUNT = 700;
 export const SNOW_AREA = 7;
@@ -86,16 +113,46 @@ export function computeOrnamentPositions(): Vector3Tuple[] {
   return positions;
 }
 
-export function computeLightPositions(): Vector3Tuple[] {
-  const positions: Vector3Tuple[] = [];
-  for (let i = 0; i < LIGHT_COUNT; i++) {
-    const t = i / (LIGHT_COUNT - 1);
+/** Point on a strand's spiral; `t` goes from 0 (bottom) to 1 (top). */
+function spiralPoint(strand: number, t: number, extraOffset = 0): Vector3Tuple {
+  const y = LIGHT_MIN_HEIGHT + t * (LIGHT_MAX_HEIGHT - LIGHT_MIN_HEIGHT);
+  const radius = treeRadiusAt(y) + LIGHT_SURFACE_OFFSET + extraOffset;
+  const angle = t * LIGHT_SPIRAL_TURNS * Math.PI * 2 + (strand / LIGHT_STRANDS) * Math.PI * 2;
+  return [Math.cos(angle) * radius, y, Math.sin(angle) * radius];
+}
+
+export function computeBulbPositions(strand: number): Vector3Tuple[] {
+  return Array.from({ length: LIGHTS_PER_STRAND }, (_, i) =>
+    spiralPoint(strand, i / (LIGHTS_PER_STRAND - 1)),
+  );
+}
+
+export function computeCablePoints(strand: number): Vector3Tuple[] {
+  const samples = Math.ceil(LIGHT_SPIRAL_TURNS * CABLE_SAMPLES_PER_TURN);
+  return Array.from({ length: samples + 1 }, (_, i) => spiralPoint(strand, i / samples));
+}
+
+export function computeFillLightPositions(): Vector3Tuple[] {
+  const { count, offset } = FILL_LIGHTS;
+  return Array.from({ length: count }, (_, i) => {
+    const t = (i + 0.5) / count;
     const y = LIGHT_MIN_HEIGHT + t * (LIGHT_MAX_HEIGHT - LIGHT_MIN_HEIGHT);
-    const radius = treeRadiusAt(y) + SURFACE_OFFSET / 2;
-    const angle = t * LIGHT_SPIRAL_TURNS * Math.PI * 2;
-    positions.push([Math.cos(angle) * radius, y, Math.sin(angle) * radius]);
-  }
-  return positions;
+    const radius = treeRadiusAt(y) + offset;
+    const angle = i * GOLDEN_ANGLE * 2;
+    return [Math.cos(angle) * radius, y, Math.sin(angle) * radius];
+  });
+}
+
+/** Deterministic PRNG (mulberry32) so the light layout is identical on every visit. */
+export function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let x = state;
+    x = Math.imul(x ^ (x >>> 15), x | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 /** The year to wish for: next year once December has started. */
