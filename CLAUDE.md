@@ -22,7 +22,7 @@ Personal portfolio of Adrián de Jesús García Cornejo (Frontend developer). St
 - `src/layouts/Layout.astro` — base HTML layout
 - `src/styles/global.css` — theme tokens (`text-ink`, `text-ink-dim`, `text-accent`, …)
 - `src/scripts/` — client scripts (e.g. tilt effect)
-- `src/components/christmas/` — procedural 3D Christmas tree (React island). All sizes, colors, counts and light/bloom settings live in `treeConfig.ts`. Bulbs are one `instancedMesh` (keep it that way for mobile performance); the sky is drawn in-scene (`SceneAtmosphere.tsx`) because bloom needs an opaque frame. Rendered only on `/navidad` (full-screen page meant for the Instagram bio link); the Hero photo has a "¡Felices fiestas!" button that opens it in a new tab.
+- `src/components/christmas/` — procedural 3D Christmas tree (React island). All sizes, colors, counts and light/bloom settings live in `treeConfig.ts`. Bulbs are one `instancedMesh` (keep it that way for mobile performance); the sky is drawn in-scene (`SceneAtmosphere.tsx`) because bloom needs an opaque frame. The countdown (`ChristmasCountdown.tsx`, pure date logic in `countdown.ts`) uses the visitor's local time: counts to Dec 25, shows "¡Hoy es Navidad!" that day (and triggers the tree celebration if it ticks over live), then counts to New Year from Dec 26. It renders only after mount to avoid SSR/hydration mismatches. Rendered only on `/navidad` (full-screen page meant for the Instagram bio link); the Hero photo has a "¡Felices fiestas!" button that opens it in a new tab.
 
 ## Conventions
 - UI copy is in Spanish.

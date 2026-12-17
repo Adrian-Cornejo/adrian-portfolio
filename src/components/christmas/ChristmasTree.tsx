@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
+import { PerspectiveCamera } from "three";
 import { OrbitControls } from "@react-three/drei";
+import { ChristmasCountdown } from "./ChristmasCountdown";
 import { Gift } from "./Gift";
 import { GlowEffects, OrnamentReflections, SkyDome } from "./SceneAtmosphere";
 import { Ornament } from "./Ornament";
@@ -9,6 +11,8 @@ import { Star } from "./Star";
 import { TreeLights } from "./TreeLights";
 import {
   AUTO_ROTATE_SPEED,
+  CAMERA_FOV,
+  CAMERA_MIN_HORIZONTAL_FOV,
   CAMERA_POSITION,
   CAMERA_TARGET,
   CELEBRATION_DURATION_MS,
@@ -56,6 +60,24 @@ function TreeBody() {
       ))}
     </group>
   );
+}
+
+const DEGREES_TO_RADIANS = Math.PI / 180;
+
+/** Keeps the tree's full width in view on portrait (phone) screens by widening the vertical FOV. */
+function ResponsiveFov() {
+  const camera = useThree((state) => state.camera);
+  const aspect = useThree((state) => state.size.width / state.size.height);
+
+  useEffect(() => {
+    if (!(camera instanceof PerspectiveCamera)) return;
+    const minHorizontal = CAMERA_MIN_HORIZONTAL_FOV * DEGREES_TO_RADIANS;
+    const fittedVertical = 2 * Math.atan(Math.tan(minHorizontal / 2) / aspect) / DEGREES_TO_RADIANS;
+    camera.fov = Math.max(CAMERA_FOV, fittedVertical);
+    camera.updateProjectionMatrix();
+  }, [camera, aspect]);
+
+  return null;
 }
 
 function SnowGround() {
@@ -109,9 +131,10 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
       <Canvas
         shadows
         dpr={MAX_DEVICE_PIXEL_RATIO}
-        camera={{ position: CAMERA_POSITION, fov: 45 }}
+        camera={{ position: CAMERA_POSITION, fov: CAMERA_FOV }}
         aria-label="Árbol de Navidad 3D interactivo"
       >
+        <ResponsiveFov />
         <SkyDome />
         <OrnamentReflections />
         <ambientLight intensity={0.25} />
@@ -154,8 +177,16 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
         <GlowEffects />
       </Canvas>
 
+      <div
+        className={`pointer-events-none absolute inset-x-0 flex justify-center px-4 ${
+          fullscreen ? "top-16 md:top-4" : "top-4"
+        }`}
+      >
+        <ChristmasCountdown onChristmasArrived={celebrate} />
+      </div>
+
       {showGreeting && (
-        <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-4 ${fullscreen ? "top-20" : "top-6"}`}>
+        <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center px-4 md:bottom-20">
           <p className="rounded-full bg-black/40 px-6 py-3 text-center font-serif text-xl text-[#f5c542] backdrop-blur-sm md:text-3xl">
             ¡Feliz Navidad y próspero {upcomingYear()}! ✨
           </p>

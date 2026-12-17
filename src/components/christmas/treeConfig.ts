@@ -76,8 +76,11 @@ export const GIFTS: { position: Vector3Tuple; size: number; color: string; ribbo
   { position: [0.2, 0.16, 1.65], size: 0.32, color: "#c79144", ribbon: "#c0392b" },
 ];
 
-export const CAMERA_POSITION: Vector3Tuple = [0, 2.6, 7.2];
-export const CAMERA_TARGET: Vector3Tuple = [0, 2, 0];
+export const CAMERA_POSITION: Vector3Tuple = [0, 2.9, 8.6];
+export const CAMERA_TARGET: Vector3Tuple = [0, 2.35, 0];
+export const CAMERA_FOV = 45;
+/** On portrait screens the vertical FOV widens so at least this horizontal FOV stays visible. */
+export const CAMERA_MIN_HORIZONTAL_FOV = 33;
 export const AUTO_ROTATE_SPEED = 0.8;
 export const CELEBRATION_ROTATE_SPEED = 4;
 export const CELEBRATION_DURATION_MS = 6000;

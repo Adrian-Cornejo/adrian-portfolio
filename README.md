@@ -56,5 +56,6 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - Página completa: `/navidad`, pensada para enlazarla desde Instagram.
 - En el home, el botón "¡Felices fiestas!" sobre la foto del Hero la abre en una pestaña nueva.
 - Interacción: arrastrar para girar, tocar las esferas (cambian de color), tocar la estrella (mensaje de felicitación) y botón para encender o apagar las luces.
+- Cuenta regresiva a Navidad (días/horas/min/seg, hora local del visitante). El 25 muestra "¡Hoy es Navidad!" y del 26 al 31 cuenta hacia Año Nuevo.
 - Luces realistas: ~150 focos en dos cables con brillo (bloom), parpadeo irregular y luz que tiñe el follaje.
 - Para ajustar tamaños, colores, cantidad de luces o intensidad del brillo, edita `src/components/christmas/treeConfig.ts`.
