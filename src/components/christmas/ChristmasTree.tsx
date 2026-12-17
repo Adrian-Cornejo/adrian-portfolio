@@ -1,9 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "three";
 import { OrbitControls } from "@react-three/drei";
 import { ChristmasCountdown } from "./ChristmasCountdown";
+import { DedicationCard } from "./DedicationCard";
+import { parseDedication, type Dedication } from "./dedication";
+import { ExperienceActions } from "./ExperienceActions";
 import { Gift } from "./Gift";
+import { GiftIntro } from "./GiftIntro";
+import { useMusicBox } from "./useMusicBox";
 import { GlowEffects, OrnamentReflections, SkyDome } from "./SceneAtmosphere";
 import { Ornament } from "./Ornament";
 import { Snow } from "./Snow";
@@ -26,6 +31,13 @@ import {
   computeOrnamentPositions,
   upcomingYear,
 } from "./treeConfig";
+
+/** Lazy so the QR library only downloads when someone creates a dedication. */
+const DedicationCreator = lazy(() =>
+  import("./DedicationCreator").then((module) => ({ default: module.DedicationCreator })),
+);
+
+type Panel = "none" | "gift" | "message" | "create";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const MIN_POLAR_ANGLE = Math.PI / 4;
@@ -103,6 +115,17 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
   const [showGreeting, setShowGreeting] = useState(false);
   const celebrationTimer = useRef<number | undefined>(undefined);
   const reducedMotion = usePrefersReducedMotion();
+  const music = useMusicBox();
+  const [dedication, setDedication] = useState<Dedication | null>(null);
+  const [panel, setPanel] = useState<Panel>("none");
+
+  // Read on mount: the page is prerendered, so the query string is only known in the browser.
+  useEffect(() => {
+    const fromLink = parseDedication(window.location.search);
+    if (!fromLink) return;
+    setDedication(fromLink);
+    setPanel("gift");
+  }, []);
 
   const celebrate = useCallback(() => {
     setCelebrating(true);
@@ -121,6 +144,17 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
   }, [touchedCount, totalOrnaments, celebrate]);
 
   const rotateSpeed = celebrating ? CELEBRATION_ROTATE_SPEED : AUTO_ROTATE_SPEED;
+
+  const openGift = () => {
+    void music.play();
+    celebrate();
+    setPanel("message");
+  };
+
+  const closePanel = useCallback(() => setPanel("none"), []);
+  const greeting = dedication
+    ? `¡Feliz Navidad, ${dedication.to}! ✨`
+    : `¡Feliz Navidad y próspero ${upcomingYear()}! ✨`;
 
   return (
     <div
@@ -177,20 +211,36 @@ export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps
         <GlowEffects />
       </Canvas>
 
-      <div
-        className={`pointer-events-none absolute inset-x-0 flex justify-center px-4 ${
-          fullscreen ? "top-16 md:top-4" : "top-4"
-        }`}
-      >
+      <div className="pointer-events-none absolute inset-x-0 top-16 flex justify-center px-4 lg:top-4">
         <ChristmasCountdown onChristmasArrived={celebrate} />
       </div>
 
       {showGreeting && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center px-4 md:bottom-20">
           <p className="rounded-full bg-black/40 px-6 py-3 text-center font-serif text-xl text-[#f5c542] backdrop-blur-sm md:text-3xl">
-            ¡Feliz Navidad y próspero {upcomingYear()}! ✨
+            {greeting}
           </p>
         </div>
+      )}
+
+      <ExperienceActions
+        musicPlaying={music.playing}
+        onToggleMusic={music.toggle}
+        onCreate={() => setPanel("create")}
+        onShowMessage={dedication ? () => setPanel("message") : undefined}
+      />
+
+      {dedication && panel === "gift" && <GiftIntro dedication={dedication} onOpen={openGift} />}
+      {dedication && panel === "message" && (
+        <DedicationCard dedication={dedication} onClose={closePanel} onCreateOwn={() => setPanel("create")} />
+      )}
+      {panel === "create" && (
+        <Suspense fallback={null}>
+          <DedicationCreator
+            initial={dedication ? { to: dedication.from } : undefined}
+            onClose={closePanel}
+          />
+        </Suspense>
       )}
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 text-sm text-white/85 md:flex-row md:justify-between">
