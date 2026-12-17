@@ -53,7 +53,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 Árbol de Navidad 3D interactivo (Three.js + React Three Fiber), generado por código: no usa modelos externos.
 
-- En el home: sección `#navidad`, debajo del Hero.
 - Página completa: `/navidad`, pensada para enlazarla desde Instagram.
+- En el home, el botón "¡Felices fiestas!" sobre la foto del Hero la abre en una pestaña nueva.
 - Interacción: arrastrar para girar, tocar las esferas (cambian de color), tocar la estrella (mensaje de felicitación) y botón para encender o apagar las luces.
 - Para ajustar tamaños, colores o cantidades, edita `src/components/christmas/treeConfig.ts`.

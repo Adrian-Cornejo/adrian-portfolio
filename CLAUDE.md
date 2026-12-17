@@ -22,11 +22,11 @@ Personal portfolio of Adrián de Jesús García Cornejo (Frontend developer). St
 - `src/layouts/Layout.astro` — base HTML layout
 - `src/styles/global.css` — theme tokens (`text-ink`, `text-ink-dim`, `text-accent`, …)
 - `src/scripts/` — client scripts (e.g. tilt effect)
-- `src/components/christmas/` — procedural 3D Christmas tree (React island). All sizes, colors and counts live in `treeConfig.ts`. Used by `Christmas.astro` (home section, `client:visible`) and `/navidad` (full-screen page meant for the Instagram bio link).
+- `src/components/christmas/` — procedural 3D Christmas tree (React island). All sizes, colors and counts live in `treeConfig.ts`. Rendered only on `/navidad` (full-screen page meant for the Instagram bio link); the Hero photo has a "¡Felices fiestas!" button that opens it in a new tab.
 
 ## Conventions
 - UI copy is in Spanish.
 - Contact data (email `contacto@adriangarciacornejo.com`, phone `+52 771 120 4655`) is hardcoded in Header, Hero, Contact, Footer and `aviso-de-privacidad.astro` — update all of them together.
 - The privacy notice holds the full fiscal address; the Footer shows only the city.
 - The Footer credits ArriendaFacil (https://arriendafacilmx.com) as a product of the author.
-- The Christmas section is seasonal: remove `<Christmas />` from `src/pages/index.astro` after the holidays (the `/navidad` page can stay).
+- The Christmas button is seasonal: remove the `/navidad` link from `src/components/Hero.astro` after the holidays (the page can stay).
