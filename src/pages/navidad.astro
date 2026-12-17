@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChristmasTree from "../components/christmas/ChristmasTree.tsx";
+---
+
+<Layout
+  title="¡Felices fiestas! — Adrián Cornejo"
+  description="Un árbol de Navidad 3D interactivo para desearte felices fiestas."
+>
+  <main class="relative">
+    <h1 class="sr-only">¡Felices fiestas! Árbol de Navidad 3D interactivo</h1>
+    <ChristmasTree client:load fullscreen />
+    <a
+      href="/"
+      class="absolute left-4 top-4 rounded-full border border-white/30 bg-black/30 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/50"
+    >
+      ← Ver portafolio
+    </a>
+  </main>
+</Layout>

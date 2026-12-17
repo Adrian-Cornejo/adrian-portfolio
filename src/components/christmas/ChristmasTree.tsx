@@ -1,0 +1,173 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import { Gift } from "./Gift";
+import { Ornament } from "./Ornament";
+import { Snow } from "./Snow";
+import { Star } from "./Star";
+import { TreeLights } from "./TreeLights";
+import {
+  AUTO_ROTATE_SPEED,
+  CAMERA_POSITION,
+  CAMERA_TARGET,
+  CELEBRATION_DURATION_MS,
+  CELEBRATION_ROTATE_SPEED,
+  GIFTS,
+  GROUND_RADIUS,
+  TREE_COLORS,
+  TREE_LAYERS,
+  TREE_SEGMENTS,
+  TRUNK,
+  computeOrnamentPositions,
+  upcomingYear,
+} from "./treeConfig";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const MIN_POLAR_ANGLE = Math.PI / 4;
+const MAX_POLAR_ANGLE = Math.PI / 1.9;
+
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia(REDUCED_MOTION_QUERY);
+    setReduced(query.matches);
+    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+  return reduced;
+}
+
+function TreeBody() {
+  return (
+    <group>
+      <mesh position={[0, TRUNK.height / 2, 0]} castShadow>
+        <cylinderGeometry args={[TRUNK.radius, TRUNK.radius * 1.15, TRUNK.height, 12]} />
+        <meshStandardMaterial color={TRUNK.color} roughness={0.9} />
+      </mesh>
+      {TREE_LAYERS.map((layer, index) => (
+        <mesh key={index} position={[0, layer.y, 0]} castShadow receiveShadow>
+          <coneGeometry args={[layer.radius, layer.height, TREE_SEGMENTS]} />
+          <meshStandardMaterial color={TREE_COLORS[index]} roughness={0.8} flatShading />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function SnowGround() {
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <circleGeometry args={[GROUND_RADIUS, 48]} />
+      <meshStandardMaterial color="#eef3f8" roughness={1} />
+    </mesh>
+  );
+}
+
+interface ChristmasTreeProps {
+  /** Taller canvas for the standalone /navidad page. */
+  fullscreen?: boolean;
+}
+
+export default function ChristmasTree({ fullscreen = false }: ChristmasTreeProps) {
+  const ornamentPositions = useMemo(computeOrnamentPositions, []);
+  const totalOrnaments = ornamentPositions.length;
+  const [touchedCount, setTouchedCount] = useState(0);
+  const [lightsOn, setLightsOn] = useState(true);
+  const [celebrating, setCelebrating] = useState(false);
+  const [showGreeting, setShowGreeting] = useState(false);
+  const celebrationTimer = useRef<number | undefined>(undefined);
+  const reducedMotion = usePrefersReducedMotion();
+
+  const celebrate = useCallback(() => {
+    setCelebrating(true);
+    setShowGreeting(true);
+    setLightsOn(true);
+    window.clearTimeout(celebrationTimer.current);
+    celebrationTimer.current = window.setTimeout(() => setCelebrating(false), CELEBRATION_DURATION_MS);
+  }, []);
+
+  useEffect(() => () => window.clearTimeout(celebrationTimer.current), []);
+
+  const handleOrnamentTouched = useCallback(() => setTouchedCount((count) => count + 1), []);
+
+  useEffect(() => {
+    if (touchedCount === totalOrnaments) celebrate();
+  }, [touchedCount, totalOrnaments, celebrate]);
+
+  const rotateSpeed = celebrating ? CELEBRATION_ROTATE_SPEED : AUTO_ROTATE_SPEED;
+
+  return (
+    <div
+      className={`relative w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#0b1426] via-[#13213d] to-[#1f3156] shadow-xl ${
+        fullscreen ? "h-[100svh] rounded-none" : "h-[70vh] min-h-[440px] max-h-[720px]"
+      }`}
+    >
+      <Canvas
+        shadows
+        dpr={[1, 2]}
+        camera={{ position: CAMERA_POSITION, fov: 45 }}
+        aria-label="Árbol de Navidad 3D interactivo"
+      >
+        <ambientLight intensity={0.45} />
+        <directionalLight position={[4, 7, 5]} intensity={1.1} castShadow shadow-mapSize={[1024, 1024]} />
+        <hemisphereLight args={["#bcd4ff", "#1f3156", 0.35]} />
+
+        <TreeBody />
+        {ornamentPositions.map((position, index) => (
+          <Ornament
+            key={index}
+            position={position}
+            initialColorIndex={index}
+            onFirstTouch={handleOrnamentTouched}
+          />
+        ))}
+        <TreeLights on={lightsOn} />
+        <Star active={celebrating} onActivate={celebrate} />
+        {GIFTS.map((gift, index) => (
+          <Gift key={index} {...gift} />
+        ))}
+        <SnowGround />
+        <Snow paused={reducedMotion} />
+
+        <OrbitControls
+          target={CAMERA_TARGET}
+          enablePan={false}
+          enableZoom={false}
+          minPolarAngle={MIN_POLAR_ANGLE}
+          maxPolarAngle={MAX_POLAR_ANGLE}
+          autoRotate={!reducedMotion}
+          autoRotateSpeed={rotateSpeed}
+          enableDamping
+        />
+      </Canvas>
+
+      {showGreeting && (
+        <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-4 ${fullscreen ? "top-20" : "top-6"}`}>
+          <p className="rounded-full bg-black/40 px-6 py-3 text-center font-serif text-xl text-[#f5c542] backdrop-blur-sm md:text-3xl">
+            ¡Feliz Navidad y próspero {upcomingYear()}! ✨
+          </p>
+        </div>
+      )}
+
+      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 text-sm text-white/85 md:flex-row md:justify-between">
+        <p className="text-center md:text-left">
+          Arrastra para girar · Toca las esferas · Toca la estrella ⭐
+        </p>
+        <div className="flex items-center gap-3">
+          <span className="font-mono" aria-live="polite">
+            {touchedCount}/{totalOrnaments} esferas
+          </span>
+          <button
+            type="button"
+            onClick={() => setLightsOn((on) => !on)}
+            aria-pressed={lightsOn}
+            className="rounded-full border border-white/30 bg-white/10 px-4 py-1.5 font-medium text-white transition hover:bg-white/20"
+          >
+            {lightsOn ? "Apagar luces" : "Encender luces"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

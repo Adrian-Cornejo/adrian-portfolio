@@ -48,3 +48,12 @@ All commands are run from the root of the project, from a terminal:
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
 
 # adrian-portfolio
+
+## Sección de Navidad 🎄
+
+Árbol de Navidad 3D interactivo (Three.js + React Three Fiber), generado por código: no usa modelos externos.
+
+- En el home: sección `#navidad`, debajo del Hero.
+- Página completa: `/navidad`, pensada para enlazarla desde Instagram.
+- Interacción: arrastrar para girar, tocar las esferas (cambian de color), tocar la estrella (mensaje de felicitación) y botón para encender o apagar las luces.
+- Para ajustar tamaños, colores o cantidades, edita `src/components/christmas/treeConfig.ts`.

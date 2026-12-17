@@ -1,0 +1,19 @@
+---
+import ChristmasTree from "./christmas/ChristmasTree.tsx";
+---
+
+<section id="navidad" class="py-24 bg-bg">
+  <div class="container mx-auto px-6 max-w-6xl">
+    <div class="text-center mb-12">
+      <div class="w-16 h-0.5 bg-accent-2 mx-auto mb-6"></div>
+      <h2 class="font-serif text-4xl md:text-5xl font-medium text-ink mb-4">
+        ¡Felices fiestas!
+      </h2>
+      <p class="text-xl text-ink-dim max-w-2xl mx-auto">
+        Gracias por acompañarme este año. Gira el árbol, toca las esferas y
+        enciende la estrella.
+      </p>
+    </div>
+    <ChristmasTree client:visible />
+  </div>
+</section>
